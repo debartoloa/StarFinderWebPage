@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-const APP_VERSION = 'v0.4.0';
+const APP_VERSION = 'v0.4.1';
 const SUPPORTED_LANGS = Object.freeze(['it', 'en', 'de', 'fr', 'es', 'pl', 'pt']);
 const DEFAULT_LANG = 'it';
 const STORAGE_KEY = 'starfinder_lang';

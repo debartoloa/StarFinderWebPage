@@ -1,4 +1,4 @@
-# StarFinder — Landing Page (`v0.4.0`)
+# StarFinder — Landing Page (`v0.4.1`)
 
 Landing page immersiva **Scroll-Driven** in **Astro Dark Mode** per **StarFinder**, dispositivo hardware plug-and-play per il puntamento ottico assistito tramite plate-solving per telescopi Dobson e montature manuali.
 

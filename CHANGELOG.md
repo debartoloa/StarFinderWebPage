@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-12-15
+### Fixed
+- Replaced `assets/spot-916.mp4` with the true 9:16 vertical spot video and applied `object-fit: cover` framing in `#demo-modal` to eliminate black letterboxing bars.
+
 ## [0.4.0] - 2026-12-15
 ### Added
 - Integrated all 5 official StarFinder media assets in `assets/`: `exploded.jpg`, `spot-916.mp4`, `app-night-vision.jpg`, `dobson-mounted.jpg`, and `orion-nebula.jpg`.

@@ -102,9 +102,9 @@ fsm.reset();
 assert.equal(fsm.getState(), ORDER_STATES.IDLE);
 console.log('✓ Order FSM transitions and retry flow verified');
 
-// 8. Version consistency (v0.4.0)
-assert.equal(APP_VERSION, 'v0.4.0');
-assert.ok(html.includes('v0.4.0'), 'index.html should display v0.4.0');
-assert.ok(readme.includes('v0.4.0'), 'README.md should reference v0.4.0');
-assert.ok(changelog.includes('[0.4.0]'), 'CHANGELOG.md should document [0.4.0]');
-console.log('✓ Version consistency (v0.4.0) verified');
+// 8. Version consistency (v0.4.1)
+assert.equal(APP_VERSION, 'v0.4.1');
+assert.ok(html.includes('v0.4.1'), 'index.html should display v0.4.1');
+assert.ok(readme.includes('v0.4.1'), 'README.md should reference v0.4.1');
+assert.ok(changelog.includes('[0.4.1]'), 'CHANGELOG.md should document [0.4.1]');
+console.log('✓ Version consistency (v0.4.1) verified');
