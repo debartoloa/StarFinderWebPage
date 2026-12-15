@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050811">
+  <title>StarFinder — Puntamento Ottico Assistito per Telescopi | Plate-Solving</title>
+  <meta name="description" content="Dispositivo hardware plug-and-play per il puntamento ottico assistito tramite plate-solving. Trova qualsiasi oggetto nel cielo profondo in meno di 2 secondi.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Vai al contenuto</a>
+
+  <!-- Global Reading Progress Bar -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress-fill" id="reading-progress-fill"></div>
+  </div>
+
+  <!-- Global 3D Interactive Starfield Canvas -->
+  <canvas id="starfield-canvas" class="starfield-canvas" aria-hidden="true"></canvas>
+
+  <!-- 1. Floating Glass Navbar -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-shell">
+      <a href="#hero" class="brand" aria-label="StarFinder Home">
+        <svg class="brand-crosshair" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="11.5" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
+          <path d="M16 2v5M16 25v5M2 16h5M25 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M16 9.5l1.6 4.9 4.9 1.6-4.9 1.6-1.6 4.9-1.6-4.9-4.9-1.6 4.9-1.6L16 9.5z" fill="#EF4444"/>
+        </svg>
+        <span class="brand-name">StarFinder</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#problem-solution" class="nav-link" data-section="problem-solution" data-i18n="nav.why">Vantaggi</a>
+        <a href="#how-it-works" class="nav-link" data-section="how-it-works" data-i18n="nav.how">Come funziona</a>
+        <a href="#features" class="nav-link" data-section="features" data-i18n="nav.features">Specifiche</a>
+        <a href="#pricing" class="nav-link" data-section="pricing" data-i18n="nav.pricing">Offerta</a>
+        <a href="#faq" class="nav-link" data-section="faq" data-i18n="nav.faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-dropdown">
+          <label for="lang-select" class="sr-only" data-i18n="nav.langLabel">Lingua</label>
+          <select id="lang-select" class="lang-select mono" data-i18n-aria="nav.langLabel" aria-label="Lingua">
+            <option value="it">🇮🇹 IT</option>
+            <option value="en">🇬🇧 EN</option>
+            <option value="de">🇩🇪 DE</option>
+            <option value="fr">🇫🇷 FR</option>
+            <option value="es">🇪🇸 ES</option>
+            <option value="pl">🇵🇱 PL</option>
+            <option value="pt">🇵🇹 PT</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-sm btn-shimmer magnetic-btn nav-cta" data-open-order>
+          <span data-i18n="nav.cta">Ordina Ora</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria="nav.menuOpen" aria-label="Apri menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
+        <a href="#problem-solution" data-i18n="nav.why">Vantaggi</a>
+        <a href="#how-it-works" data-i18n="nav.how">Come funziona</a>
+        <a href="#features" data-i18n="nav.features">Specifiche</a>
+        <a href="#pricing" data-i18n="nav.pricing">Offerta</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <button type="button" class="btn btn-primary btn-shimmer mobile-drawer-cta" data-open-order data-i18n="nav.cta">Ordina Ora</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Cinematic Hero Section with Orion Nebula Backdrop & Scroll Scrubbing -->
+    <section class="hero" id="hero">
+      <img src="assets/orion-nebula.jpg" class="hero-nebula-img" alt="" aria-hidden="true">
+      <div class="hero-nebula" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy" id="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="mono" data-i18n="hero.badge">HARDWARE PLUG &amp; PLAY • PLATE-SOLVING OTTICO</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="reveal-mask" data-reveal="mask">
+              <span class="reveal-mask-inner hero-gradient-text" data-i18n="hero.title">Trova qualsiasi oggetto nel cielo profondo in meno di 2 secondi.</span>
+            </span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            StarFinder è l’unità ottica finita che si aggancia alla slitta del cercatore e trasforma qualsiasi telescopio Dobson o montatura manuale in un sistema Push-To ad altissima precisione.
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" class="btn btn-primary btn-lg btn-shimmer magnetic-btn" data-open-order>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="hero.ctaPrimary">Acquista a 149€</span>
+            </button>
+
+            <button type="button" class="btn btn-secondary btn-lg magnetic-btn" id="open-demo-btn">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/>
+              </svg>
+              <span data-i18n="hero.ctaSecondary">Guarda il Video Demo</span>
+            </button>
+          </div>
+
+          <div class="hero-promo-note mono" data-i18n="hero.promoNote">
+            Promo Lancio -25% (199€ → 149€) • Nessuna app richiesta • 100% Offline
+          </div>
+        </div>
+
+        <!-- Interactive Plate-Solving Simulator (Scrubbed Zoom-In on Scroll) -->
+        <div class="simulator-shell" id="plate-simulator">
+          <div class="sim-header">
+            <span class="mono sim-title" data-i18n="sim.title">SIMULATORE PLATE-SOLVING LIVE</span>
+            <span class="sim-status-badge mono" id="sim-status-badge" data-i18n="sim.statusLocked">TARGET LOCKED</span>
+          </div>
+
+          <p class="sim-instruction" data-i18n="sim.instruction">Clicca un bersaglio celeste per avviare la scansione ottica:</p>
+
+          <div class="sim-targets" role="group" data-i18n-aria="sim.targetsAria" aria-label="Bersagli celesti">
+            <button type="button" class="sim-target-btn is-active" data-sim-target="M42">
+              <span class="mono sim-code">M42</span>
+              <span class="sim-name" data-i18n="sim.m42">Nebulosa di Orione</span>
+            </button>
+            <button type="button" class="sim-target-btn" data-sim-target="M31">
+              <span class="mono sim-code">M31</span>
+              <span class="sim-name" data-i18n="sim.m31">Galassia di Andromeda</span>
+            </button>
+            <button type="button" class="sim-target-btn" data-sim-target="M13">
+              <span class="mono sim-code">M13</span>
+              <span class="sim-name" data-i18n="sim.m13">Ammasso di Ercole</span>
+            </button>
+          </div>
+
+          <div class="sim-stage">
+            <div class="sim-sky-view" id="sim-sky-view">
+              <img src="assets/orion-nebula.jpg" class="sim-sky-bg" alt="Orion Nebula M42 optical field">
+              <div class="sim-scan-beam" id="sim-scan-beam" aria-hidden="true"></div>
+              <svg class="sim-reticle-svg" viewBox="0 0 220 180" fill="none" aria-hidden="true">
+                <circle cx="110" cy="90" r="54" stroke="#38BDF8" stroke-opacity="0.35" stroke-dasharray="4 4"/>
+                <circle cx="110" cy="90" r="24" stroke="#38BDF8" stroke-opacity="0.65"/>
+                <path d="M110 22v18M110 140v18M42 90h18M160 90h18" stroke="#38BDF8" stroke-width="1.4"/>
+                <g id="sim-target-marker" class="sim-target-marker">
+                  <circle cx="110" cy="90" r="9" stroke="#38BDF8" stroke-width="1.8"/>
+                  <circle cx="110" cy="90" r="3" fill="#EF4444"/>
+                </g>
+              </svg>
+              <div class="sim-sky-telemetry mono" id="sim-sky-log">Solving plates... RA/DEC locked</div>
+            </div>
+
+            <div class="sim-phone-view is-locked" id="sim-phone-view">
+              <div class="sim-phone-top mono">
+                <span>192.168.4.1</span>
+                <span class="sim-phone-target" id="sim-phone-target">M42</span>
+              </div>
+              <div class="sim-arrow-box">
+                <span class="sim-arrow mono" id="sim-arrow">◎</span>
+                <span class="sim-distance mono" id="sim-distance">0.0°</span>
+              </div>
+              <div class="sim-coords mono">
+                <div><span>RA</span> <strong id="sim-ra">05h 35m 17s</strong></div>
+                <div><span>DEC</span> <strong id="sim-dec">-05° 23′ 28″</strong></div>
+              </div>
+              <div class="sim-phone-hint" id="sim-phone-hint" data-i18n="sim.hintLocked">Bersaglio centrato nell’oculare!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Count-Up / Odometer Telemetry Stats Bar -->
+    <section class="telemetry-bar" aria-label="Telemetry metrics">
+      <div class="container telemetry-grid">
+        <div class="telemetry-stat">
+          <div class="telemetry-value mono" data-count="14000" data-format="thousands" data-suffix="+">14.000+</div>
+          <div class="telemetry-label" data-i18n="stats.catalog">Oggetti del catalogo stellare integrato</div>
+        </div>
+        <div class="telemetry-stat">
+          <div class="telemetry-value mono" data-count="2" data-prefix="&lt; " data-suffix="s">&lt; 2s</div>
+          <div class="telemetry-label" data-i18n="stats.solve">Tempo medio di Plate-Solving</div>
+        </div>
+        <div class="telemetry-stat">
+          <div class="telemetry-value mono accent-red" data-count="0" data-odometer="true">0</div>
+          <div class="telemetry-label" data-i18n="stats.calib">Calibrazioni o allineamenti richiesti</div>
+        </div>
+        <div class="telemetry-stat">
+          <div class="telemetry-value mono" data-count="100" data-suffix="%">100%</div>
+          <div class="telemetry-label" data-i18n="stats.offline">Offline, funziona ovunque senza Internet</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Problem vs Solution (Clip-Path + Stagger + Spotlight + 3D Tilt) -->
+    <section class="section" id="problem-solution">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow mono" data-i18n="problem.eyebrow">PERCHÉ STARFINDER</span>
+          <h2 class="section-title">
+            <span class="reveal-mask" data-reveal="mask">
+              <span class="reveal-mask-inner" data-i18n="problem.title">Dimentica lo star-hopping al buio</span>
+            </span>
+          </h2>
+          <p class="section-subtitle" data-i18n="problem.subtitle">
+            Passa meno tempo a cercare stelle di riferimento e più tempo ad osservare galassie, nebulose e ammassi.
+          </p>
+        </div>
+
+        <div class="cards-grid-3" data-stagger>
+          <article class="glass-card tilt-card reveal-clip" data-reveal="clip">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+                <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="card-tag mono" data-i18n="problem.c1.tag">Basta ricerche alla cieca</span>
+            <h3 class="card-title" data-i18n="problem.c1.title">Addio star-hopping frustrante</h3>
+            <p class="card-desc" data-i18n="problem.c1.desc">
+              Niente più atlanti capovolti o cercatori scomodi. StarFinder fotografa il campo stellare e calcola la posizione esatta del tubo ottico in tempo reale.
+            </p>
+          </article>
+
+          <article class="glass-card tilt-card reveal-clip" data-reveal="clip">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2L12 2z" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="card-tag mono" data-i18n="problem.c2.tag">Zero encoder</span>
+            <h3 class="card-title" data-i18n="problem.c2.title">Nessun allineamento a 3 stelle</h3>
+            <p class="card-desc" data-i18n="problem.c2.desc">
+              Nessun livellamento critico o cablaggio sulla montatura. Accendi l’unità, punta una qualsiasi area di cielo e il solver si aggancia da solo.
+            </p>
+          </article>
+
+          <article class="glass-card tilt-card reveal-clip" data-reveal="clip">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 12.55a11 11 0 0 1 14 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="card-tag mono" data-i18n="problem.c3.tag">Web App integrata</span>
+            <h3 class="card-title" data-i18n="problem.c3.title">Wi-Fi diretto, zero app</h3>
+            <p class="card-desc" data-i18n="problem.c3.desc">
+              Collegati all’hotspot Wi-Fi di StarFinder e apri il browser dello smartphone. Funziona su iOS e Android senza installare nulla.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Sticky Horizontal Scroll ("Come Funziona" with Real Product Photos) -->
+    <section class="hscroll-outer" id="how-it-works">
+      <div class="hscroll-sticky" id="hscroll-sticky">
+        <div class="container hscroll-header">
+          <div class="hscroll-head-copy">
+            <span class="eyebrow mono" data-i18n="how.eyebrow">FLUSSO OPERATIVO</span>
+            <h2 class="section-title">
+              <span class="reveal-mask" data-reveal="mask">
+                <span class="reveal-mask-inner" data-i18n="how.title">Dal montaggio al cielo profondo</span>
+              </span>
+            </h2>
+          </div>
+          <div class="hscroll-counter mono" id="hscroll-step-indicator">01 / 04</div>
+        </div>
+
+        <div class="hscroll-viewport">
+          <div class="hscroll-track" id="hscroll-track">
+            <article class="glass-card hscroll-slide">
+              <div class="hscroll-media">
+                <img src="assets/dobson-mounted.jpg" alt="StarFinder mounted on Dobsonian finder shoe" loading="lazy">
+              </div>
+              <div class="hscroll-slide-top">
+                <span class="step-badge mono">01</span>
+                <span class="hscroll-tag mono" data-i18n="how.s1.tag">MECCANICA</span>
+              </div>
+              <h3 class="hscroll-title" data-i18n="how.s1.title">Aggancia sulla slitta standard</h3>
+              <p class="card-desc" data-i18n="how.s1.desc">
+                Inserisci StarFinder nella basetta cercatore Vixen/Synta del tuo telescopio e stringi la vite di fermo.
+              </p>
+            </article>
+
+            <article class="glass-card hscroll-slide">
+              <div class="hscroll-media blueprint-frame">
+                <img src="assets/exploded.jpg" class="blueprint-img" alt="StarFinder CAD exploded mechanical view" loading="lazy">
+              </div>
+              <div class="hscroll-slide-top">
+                <span class="step-badge mono">02</span>
+                <span class="hscroll-tag mono" data-i18n="how.s2.tag">CONNETTIVITÀ</span>
+              </div>
+              <h3 class="hscroll-title" data-i18n="how.s2.title">Connetti al Wi-Fi diretto</h3>
+              <p class="card-desc" data-i18n="how.s2.desc">
+                Accendi il dispositivo e collega il telefono alla rete Wi-Fi creata da StarFinder: nessuna connessione Internet necessaria.
+              </p>
+            </article>
+
+            <article class="glass-card hscroll-slide">
+              <div class="hscroll-media">
+                <img src="assets/app-night-vision.jpg" alt="StarFinder Night-Vision mobile web UI in the field" loading="lazy">
+              </div>
+              <div class="hscroll-slide-top">
+                <span class="step-badge mono">03</span>
+                <span class="hscroll-tag mono" data-i18n="how.s3.tag">GUIDA PUSH-TO</span>
+              </div>
+              <h3 class="hscroll-title" data-i18n="how.s3.title">Punta seguendo le frecce</h3>
+              <p class="card-desc" data-i18n="how.s3.desc">
+                Scegli un oggetto dal catalogo integrato (Messier, NGC, IC) e muovi il tubo seguendo le frecce fino al Target Locked.
+              </p>
+            </article>
+
+            <article class="glass-card hscroll-slide hscroll-slide-accent">
+              <div class="hscroll-media">
+                <img src="assets/orion-nebula.jpg" alt="Orion Nebula M42 deep sky target" loading="lazy">
+              </div>
+              <div class="hscroll-slide-top">
+                <span class="step-badge badge-red mono">04</span>
+                <span class="hscroll-tag mono" data-i18n="how.s4.tag">OSSERVAZIONE</span>
+              </div>
+              <h3 class="hscroll-title" data-i18n="how.s4.title">Osserva il profondo cielo</h3>
+              <p class="card-desc" data-i18n="how.s4.desc">
+                Guarda nell’oculare: galassie, nebulose e ammassi globulari perfettamente centrati, preservando la visione notturna.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="container hscroll-progress-wrap">
+          <span class="mono hscroll-progress-label" data-i18n="how.progressLabel">AVANZAMENTO SEQUENZA</span>
+          <div class="hscroll-progress-bar">
+            <div class="hscroll-progress-fill" id="hscroll-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Bento Grid Features, CAD Exploded & Spot Preview -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow mono" data-i18n="features.eyebrow">SPECIFICHE &amp; MICRO-INGEGNERIA</span>
+          <h2 class="section-title">
+            <span class="reveal-mask" data-reveal="mask">
+              <span class="reveal-mask-inner" data-i18n="features.title">Hardware nato per le notti d’osservazione</span>
+            </span>
+          </h2>
+          <p class="section-subtitle" data-i18n="features.subtitle">
+            Ottica luminosa, solver locale ultra-rapido e interfaccia studiata per proteggere l’adattamento al buio.
+          </p>
+        </div>
+
+        <div class="bento-grid" data-stagger>
+          <!-- Bento 1: Radar Plate-Solving -->
+          <article class="glass-card tilt-card bento-wide reveal-clip" data-reveal="clip">
+            <div class="bento-split">
+              <div>
+                <span class="bento-badge mono" data-i18n="features.b1.badge">PLATE-SOLVING RADAR</span>
+                <h3 class="card-title" data-i18n="features.b1.title">Riconoscimento stellare in meno di 2 secondi</h3>
+                <p class="card-desc" data-i18n="features.b1.desc">
+                  Sensore CMOS monocromatico ad alta sensibilità abbinato a obiettivo f/1.4 e indice stellare offline da oltre 14.000 oggetti.
+                </p>
+              </div>
+              <div class="radar-widget" aria-hidden="true">
+                <span class="radar-ring"></span>
+                <span class="radar-ring radar-ring-2"></span>
+                <span class="radar-sweep"></span>
+                <span class="radar-core"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 2: Official Spot 9:16 Video Preview -->
+          <article class="glass-card tilt-card bento-spot reveal-clip" data-reveal="clip">
+            <div class="bento-spot-layout">
+              <div class="bento-spot-copy">
+                <span class="bento-badge badge-red mono" data-i18n="features.spot.badge">VIDEO SPOT 9:16</span>
+                <h3 class="card-title" data-i18n="features.spot.title">StarFinder in azione sotto il cielo</h3>
+                <p class="card-desc" data-i18n="features.spot.desc">
+                  Guarda lo spot ufficiale: dal montaggio sul Dobson al puntamento assistito su smartphone.
+                </p>
+                <button type="button" class="btn btn-secondary btn-sm" id="open-spot-from-bento" data-i18n="features.spot.cta">
+                  Apri Video con Audio
+                </button>
+              </div>
+              <div class="spot-video-thumb">
+                <video src="assets/spot-916.mp4" poster="assets/dobson-mounted.jpg" autoplay muted loop playsinline></video>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 3: Night-Vision UI with Real Field Photo -->
+          <article class="glass-card tilt-card bento-nv reveal-clip" id="bento-nv-card" data-reveal="clip">
+            <div class="bento-top-row">
+              <span class="bento-badge badge-red mono" data-i18n="features.b2.badge">NIGHT-VISION UI</span>
+              <button type="button" class="nv-preview-btn mono" id="bento-nv-toggle" aria-pressed="false" data-i18n="features.b2.toggle">
+                Testa UI Rossa
+              </button>
+            </div>
+            <div class="bento-nv-media">
+              <img src="assets/app-night-vision.jpg" alt="StarFinder Night-Vision UI on smartphone" loading="lazy">
+            </div>
+            <h3 class="card-title" data-i18n="features.b2.title">Modalità Night-Vision nativa</h3>
+            <p class="card-desc" data-i18n="features.b2.desc">
+              Interfaccia rossa profonda (650nm) per preservare la rodopsina e non abbagliare mai gli occhi al telescopio.
+            </p>
+          </article>
+
+          <!-- Bento 4: Exploded CAD Architecture -->
+          <article class="glass-card tilt-card bento-wide reveal-clip" data-reveal="clip">
+            <div class="bento-exploded-grid">
+              <div>
+                <span class="bento-badge mono" data-i18n="features.exploded.badge">ARCHITETTURA MODULARE CAD</span>
+                <h3 class="card-title" data-i18n="features.exploded.title">Design meccanico compatto e sigillato</h3>
+                <p class="card-desc" data-i18n="features.exploded.desc">
+                  Torretta ottica dedicata, chassis anti-condensa IP54 e slitta universale Vixen/Synta integrata nella base inferiore.
+                </p>
+              </div>
+              <div class="blueprint-frame bento-exploded-media">
+                <img src="assets/exploded.jpg" class="blueprint-img" alt="StarFinder exploded mechanical CAD diagram" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 5: Offline Hotspot -->
+          <article class="glass-card tilt-card reveal-clip" data-reveal="clip">
+            <div class="bento-top-row">
+              <span class="bento-badge mono" data-i18n="features.b3.badge">100% OFFLINE</span>
+              <div class="wifi-waves" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <h3 class="card-title" data-i18n="features.b3.title">Hotspot Wi-Fi autonomo</h3>
+            <p class="card-desc" data-i18n="features.b3.desc">
+              Nessuna rete cellulare richiesta in alta montagna. Aggiornamenti firmware OTA direttamente dal browser.
+            </p>
+          </article>
+
+          <!-- Bento 6: Universal Fit & Battery -->
+          <article class="glass-card tilt-card reveal-clip" data-reveal="clip">
+            <span class="bento-badge mono" data-i18n="features.b5.badge">FIELD READY</span>
+            <h3 class="card-title" data-i18n="features.b5.title">USB-C 8h • Protezione IP54 (-10°C)</h3>
+            <p class="card-desc" data-i18n="features.b5.desc">
+              Batteria integrata da 8 ore + alimentazione esterna USB-C e scocca sigillata anti-condensa.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Exclusive Launch Offer (Product Photo + Spotlight Hover) -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow mono" data-i18n="pricing.eyebrow">OFFERTA LANCIO ESCLUSIVA</span>
+          <h2 class="section-title">
+            <span class="reveal-mask" data-reveal="mask">
+              <span class="reveal-mask-inner" data-i18n="pricing.title">StarFinder Plug &amp; Play Edition</span>
+            </span>
+          </h2>
+          <p class="section-subtitle" data-i18n="pricing.subtitle">
+            Dispositivo hardware finito, calibrato in fabbrica e pronto per la tua prima notte di osservazione.
+          </p>
+        </div>
+
+        <div class="offer-card-wrap offer-card-wide reveal-clip" data-reveal="clip">
+          <article class="offer-card spotlight-card">
+            <div class="offer-split">
+              <div class="offer-media-col">
+                <img src="assets/dobson-mounted.jpg" class="offer-product-img" alt="StarFinder finished unit mounted on Dobsonian telescope" loading="lazy">
+              </div>
+
+              <div class="offer-content-col">
+                <div class="offer-top">
+                  <span class="offer-discount-badge mono" data-i18n="pricing.badge">-25% PROMO LANCIO</span>
+                  <div class="offer-prices">
+                    <span class="price-old mono">199,00 €</span>
+                    <span class="price-new mono">149,00 €</span>
+                  </div>
+                  <p class="offer-shipping mono" data-i18n="pricing.shipping">Spedizione tracciata 48/72h • Garanzia 24 mesi • Reso 30 giorni</p>
+                </div>
+
+                <div class="offer-body">
+                  <h3 class="offer-includes-title" data-i18n="pricing.includesTitle">Dotazione completa inclusa nella confezione:</h3>
+                  <ul class="offer-list">
+                    <li data-i18n="pricing.item1">Unità hardware StarFinder calibrata (ottica f/1.4 + CMOS)</li>
+                    <li data-i18n="pricing.item2">Attacco integrato a coda di rondine standard Vixen / Synta</li>
+                    <li data-i18n="pricing.item3">Cavo USB-C intrecciato resistente alle basse temperature</li>
+                    <li data-i18n="pricing.item4">Custodia rigida imbottita anti-umidità da trasporto</li>
+                    <li data-i18n="pricing.item5">Database offline Messier/NGC/IC + aggiornamenti firmware OTA</li>
+                  </ul>
+
+                  <button type="button" class="btn btn-primary btn-lg btn-block btn-shimmer magnetic-btn" data-open-order>
+                    <span data-i18n="pricing.cta">Ordina StarFinder a 149€</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ Accordion -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-head">
+          <span class="eyebrow mono" data-i18n="faq.eyebrow">DOMANDE FREQUENTI</span>
+          <h2 class="section-title">
+            <span class="reveal-mask" data-reveal="mask">
+              <span class="reveal-mask-inner" data-i18n="faq.title">Tutto quello che devi sapere</span>
+            </span>
+          </h2>
+        </div>
+
+        <div class="faq-list" data-stagger>
+          <div class="faq-item reveal-clip" data-reveal="clip">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p1" id="faq-b1">
+              <span data-i18n="faq.q1">Funziona su qualsiasi telescopio Dobson o montatura manuale?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-p1" role="region" aria-labelledby="faq-b1" hidden>
+              <p data-i18n="faq.a1">Sì. StarFinder si inserisce nella normale slitta cercatore Vixen/Synta senza collegamenti elettrici o encoder sulla montatura.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal-clip" data-reveal="clip">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p2" id="faq-b2">
+              <span data-i18n="faq.q2">Serve Internet sul campo per il plate-solving?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-p2" role="region" aria-labelledby="faq-b2" hidden>
+              <p data-i18n="faq.a2">No. Tutto il motore di plate-solving e i cataloghi stellari sono residenti sul dispositivo. Genera il proprio Wi-Fi locale 100% offline.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal-clip" data-reveal="clip">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p3" id="faq-b3">
+              <span data-i18n="faq.q3">Devo installare un’app su iOS o Android?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-p3" role="region" aria-labelledby="faq-b3" hidden>
+              <p data-i18n="faq.a3">Nessuna app da scaricare. Ti connetti al Wi-Fi di StarFinder e usi qualsiasi browser mobile con interfaccia Night-Vision rossa inclusa.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal-clip" data-reveal="clip">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p4" id="faq-b4">
+              <span data-i18n="faq.q4">Come funziona la garanzia e il reso?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-p4" role="region" aria-labelledby="faq-b4" hidden>
+              <p data-i18n="faq.a4">Ogni unità include 24 mesi di garanzia hardware ufficiale e 30 giorni di reso gratuito soddisfatti o rimborsati.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-name">StarFinder</span>
+        <span class="footer-copy" data-i18n="footer.copy">© 2026 StarFinder Optics. Tutti i diritti riservati.</span>
+      </div>
+      <div class="footer-right">
+        <a href="mailto:support@starfinder-astro.example" class="mono">support@starfinder-astro.example</a>
+        <span class="version-badge mono" id="app-version-badge">v0.4.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Order Modal (FSM Driven) -->
+  <div class="modal-backdrop" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="order-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+
+      <h2 class="modal-title" id="order-modal-title" data-i18n="modal.order.title">Ordina StarFinder — Promo Lancio</h2>
+      <p class="modal-subtitle" data-i18n="modal.order.subtitle">Blocco prezzo promozionale 149,00 € (-25%). Compila i dati per confermare la prenotazione.</p>
+
+      <form id="order-form" novalidate>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="order-name" class="form-label" data-i18n="modal.order.name">Nome e Cognome</label>
+            <input type="text" id="order-name" name="name" required autocomplete="name" data-i18n-placeholder="modal.order.namePh" placeholder="Es. Marco Rossi">
+          </div>
+          <div class="form-group">
+            <label for="order-email" class="form-label" data-i18n="modal.order.email">Email</label>
+            <input type="email" id="order-email" name="email" required autocomplete="email" data-i18n-placeholder="modal.order.emailPh" placeholder="nome@esempio.it">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="order-scope" class="form-label" data-i18n="modal.order.scope">Telescopio (opzionale)</label>
+          <input type="text" id="order-scope" name="telescope" data-i18n-placeholder="modal.order.scopePh" placeholder="Es. Dobson 250/1200, Rifrattore 80ED">
+        </div>
+
+        <div class="form-group">
+          <label for="order-notes" class="form-label" data-i18n="modal.order.notes">Note spedizione / richieste</label>
+          <textarea id="order-notes" name="notes" rows="2" data-i18n-placeholder="modal.order.notesPh" placeholder="Eventuali dettagli aggiuntivi..."></textarea>
+        </div>
+
+        <div class="form-error" id="order-error-box" role="alert" hidden>
+          <span id="order-error-msg"></span>
+          <button type="button" class="btn btn-secondary btn-sm" id="order-retry-btn" data-i18n="modal.order.retry">Riprova</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block btn-shimmer" id="order-submit-btn">
+          <span class="spinner" id="order-spinner" hidden aria-hidden="true"></span>
+          <span id="order-submit-label" data-i18n="modal.order.submit">Conferma Ordine a 149€</span>
+        </button>
+      </form>
+
+      <div class="order-success" id="order-success-panel" hidden>
+        <div class="success-badge mono">✓</div>
+        <h3 data-i18n="modal.order.successTitle">Ordine registrato!</h3>
+        <p data-i18n="modal.order.successDesc">Abbiamo ricevuto la tua prenotazione al prezzo lancio di 149,00 €. Controlla la tua email per il riepilogo.</p>
+        <div class="ref-code mono">
+          <span data-i18n="modal.order.refLabel">Riferimento:</span>
+          <strong id="order-ref-id">SF-2026-0001</strong>
+        </div>
+        <button type="button" class="btn btn-secondary" data-close-modal="order-modal" data-i18n="modal.close">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo Video Modal (Official 9:16 Spot) -->
+  <div class="modal-backdrop" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" hidden>
+    <div class="modal-dialog modal-dialog-spot">
+      <button type="button" class="modal-close" data-close-modal="demo-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+
+      <h2 class="modal-title" id="demo-modal-title" data-i18n="modal.demo.title">Spot Ufficiale — StarFinder sul Campo</h2>
+      <p class="modal-subtitle" data-i18n="modal.demo.subtitle">Guarda StarFinder montato su telescopio Dobson con l’app Night-Vision in tempo reale.</p>
+
+      <div class="demo-video-frame">
+        <video id="demo-spot-video" class="demo-spot-video" src="assets/spot-916.mp4" poster="assets/dobson-mounted.jpg" controls playsinline preload="metadata"></video>
+      </div>
+
+      <div class="demo-footer">
+        <button type="button" class="btn btn-primary btn-shimmer" id="demo-to-order-btn" data-i18n="hero.ctaPrimary">Acquista a 149€</button>
+        <button type="button" class="btn btn-secondary" data-close-modal="demo-modal" data-i18n="modal.close">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
