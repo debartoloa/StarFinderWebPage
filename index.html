@@ -402,7 +402,7 @@
                 </button>
               </div>
               <div class="spot-video-thumb">
-                <video src="assets/spot-916.mp4" poster="assets/dobson-mounted.jpg" autoplay muted loop playsinline></video>
+                <video src="assets/spot-9-16.mp4" poster="assets/dobson-mounted.jpg" autoplay muted loop playsinline></video>
               </div>
             </div>
           </article>
@@ -585,7 +585,7 @@
       </div>
       <div class="footer-right">
         <a href="mailto:support@starfinder-astro.example" class="mono">support@starfinder-astro.example</a>
-        <span class="version-badge mono" id="app-version-badge">v0.4.1</span>
+        <span class="version-badge mono" id="app-version-badge">v0.4.2</span>
       </div>
     </div>
   </footer>
@@ -656,8 +656,13 @@
       <h2 class="modal-title" id="demo-modal-title" data-i18n="modal.demo.title">Spot Ufficiale — StarFinder sul Campo</h2>
       <p class="modal-subtitle" data-i18n="modal.demo.subtitle">Guarda StarFinder montato su telescopio Dobson con l’app Night-Vision in tempo reale.</p>
 
+      <div class="demo-format-switch" role="group" aria-label="Video aspect ratio">
+        <button type="button" class="demo-format-btn mono is-active" data-video-format="9-16" aria-pressed="true">9:16</button>
+        <button type="button" class="demo-format-btn mono" data-video-format="16-9" aria-pressed="false">16:9</button>
+      </div>
+
       <div class="demo-video-frame">
-        <video id="demo-spot-video" class="demo-spot-video" src="assets/spot-916.mp4" poster="assets/dobson-mounted.jpg" controls playsinline preload="metadata"></video>
+        <video id="demo-spot-video" class="demo-spot-video" src="assets/spot-9-16.mp4" poster="assets/dobson-mounted.jpg" controls playsinline preload="metadata"></video>
       </div>
 
       <div class="demo-footer">

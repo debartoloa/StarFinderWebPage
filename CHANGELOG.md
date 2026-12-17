@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.2] - 2026-12-17
+### Changed
+- Standardized all video filenames in `assets/` (`spot-9-16.mp4`, `spot-16-9.mp4`, `spot-social-it.mp4`, `spot-social-en.mp4`) and updated all HTML/JS/README links.
+- Added a `9:16` / `16:9` aspect-ratio format switcher inside `#demo-modal` (defaulting to `9:16`).
+
 ## [0.4.1] - 2026-12-15
 ### Fixed
 - Replaced `assets/spot-916.mp4` with the true 9:16 vertical spot video and applied `object-fit: cover` framing in `#demo-modal` to eliminate black letterboxing bars.

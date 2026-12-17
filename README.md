@@ -1,4 +1,4 @@
-# StarFinder — Landing Page (`v0.4.1`)
+# StarFinder — Landing Page (`v0.4.2`)
 
 Landing page immersiva **Scroll-Driven** in **Astro Dark Mode** per **StarFinder**, dispositivo hardware plug-and-play per il puntamento ottico assistito tramite plate-solving per telescopi Dobson e montature manuali.
 
@@ -9,7 +9,10 @@ Progettata in HTML5, CSS3 e Vanilla JS (`index.html`, `style.css`, `app.js`) sen
 - `assets/dobson-mounted.jpg` — Prodotto finito montato su telescopio Dobson (slide 01, poster video e offerta lancio `149,00 €`).
 - `assets/exploded.jpg` — Vista esplosa CAD con resa blueprint aerospaziale (slide 02 e Bento card architettura modulare).
 - `assets/app-night-vision.jpg` — Screenshot sul campo della Web App Night-Vision (slide 03 e Bento card Night-Vision).
-- `assets/spot-916.mp4` — Spot ufficiale verticale 9:16 integrato nella Bento Grid (anteprima muted loop) e nel modale video con audio e controlli.
+- `assets/spot-9-16.mp4` — Spot ufficiale verticale 9:16 integrato nella Bento Grid (anteprima muted loop) e nel modale video con audio e controlli.
+- `assets/spot-16-9.mp4` — Spot ufficiale widescreen 16:9 selezionabile direttamente nel modale video (`9:16` / `16:9`).
+- `assets/spot-social-it.mp4` — Spot social in italiano per campagne Instagram/TikTok/YouTube Shorts.
+- `assets/spot-social-en.mp4` — Spot social in inglese per campagne internazionali.
 
 ## Funzionalità & Esperienza Scroll-Driven
 1. **Sticky Horizontal Scroll ("Come Funziona"):** 4 slide visuali con barra di avanzamento sincronizzata (`0% → 100%`) su desktop (`>= 768px`) e fallback verticale su mobile.

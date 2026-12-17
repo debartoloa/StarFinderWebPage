@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-const APP_VERSION = 'v0.4.1';
+const APP_VERSION = 'v0.4.2';
 const SUPPORTED_LANGS = Object.freeze(['it', 'en', 'de', 'fr', 'es', 'pl', 'pt']);
 const DEFAULT_LANG = 'it';
 const STORAGE_KEY = 'starfinder_lang';
@@ -1641,6 +1641,26 @@ function init() {
 
   const bentoSpotBtn = document.getElementById('open-spot-from-bento');
   if (bentoSpotBtn) bentoSpotBtn.addEventListener('click', () => openModal('demo-modal'));
+
+  const demoDialog = document.querySelector('.modal-dialog-spot');
+  const demoVideo = document.getElementById('demo-spot-video');
+  document.querySelectorAll('[data-video-format]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const fmt = btn.getAttribute('data-video-format');
+      const is169 = fmt === '16-9';
+      document.querySelectorAll('[data-video-format]').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      if (demoDialog) demoDialog.classList.toggle('is-16-9', is169);
+      if (demoVideo) {
+        demoVideo.classList.toggle('is-16-9', is169);
+        demoVideo.src = is169 ? 'assets/spot-16-9.mp4' : 'assets/spot-9-16.mp4';
+        demoVideo.play().catch(() => {});
+      }
+    });
+  });
 
   const demoToOrder = document.getElementById('demo-to-order-btn');
   if (demoToOrder) {

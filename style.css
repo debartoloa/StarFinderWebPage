@@ -1691,6 +1691,37 @@ textarea:focus {
 
 .modal-dialog-spot {
   max-width: 460px;
+  transition: max-width 0.25s ease;
+}
+
+.modal-dialog-spot.is-16-9 {
+  max-width: 720px;
+}
+
+.demo-format-switch {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--bg-cosmic);
+  margin-bottom: 14px;
+}
+
+.demo-format-btn {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.demo-format-btn.is-active {
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--accent-cyan);
 }
 
 .demo-video-frame {
@@ -1709,6 +1740,11 @@ textarea:focus {
   border-radius: var(--radius-md);
   border: 1px solid var(--glass-border);
   background: #000;
+}
+
+.demo-spot-video.is-16-9 {
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
 }
 
 /* Responsive Breakpoints */

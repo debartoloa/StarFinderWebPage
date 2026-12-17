@@ -28,18 +28,26 @@ assert.equal(/type="module"/i.test(html), false, 'index.html must not use type="
 console.log('✓ 3-file root structure and file:// compatibility verified');
 
 // 2. Integrated media assets check
-const requiredAssets = [
+const requiredWebAssets = [
   'assets/exploded.jpg',
-  'assets/spot-916.mp4',
+  'assets/spot-9-16.mp4',
   'assets/app-night-vision.jpg',
   'assets/dobson-mounted.jpg',
   'assets/orion-nebula.jpg'
 ];
-for (const asset of requiredAssets) {
+for (const asset of requiredWebAssets) {
   assert.ok(fs.existsSync(path.join(rootDir, asset)), `Missing media file: ${asset}`);
   assert.ok(html.includes(asset), `index.html must reference ${asset}`);
 }
-console.log('✓ All 5 media assets verified in assets/ and referenced in index.html');
+const extraRepoAssets = [
+  'assets/spot-16-9.mp4',
+  'assets/spot-social-it.mp4',
+  'assets/spot-social-en.mp4'
+];
+for (const asset of extraRepoAssets) {
+  assert.ok(fs.existsSync(path.join(rootDir, asset)), `Missing repo media file: ${asset}`);
+}
+console.log('✓ All 8 media assets verified in assets/ and web assets referenced in index.html');
 
 // 3. Scroll-Driven Experience & progressive enhancement checks
 assert.ok(css.includes('overflow-x: clip'), 'body must use overflow-x: clip so position: sticky works');
@@ -102,9 +110,9 @@ fsm.reset();
 assert.equal(fsm.getState(), ORDER_STATES.IDLE);
 console.log('✓ Order FSM transitions and retry flow verified');
 
-// 8. Version consistency (v0.4.1)
-assert.equal(APP_VERSION, 'v0.4.1');
-assert.ok(html.includes('v0.4.1'), 'index.html should display v0.4.1');
-assert.ok(readme.includes('v0.4.1'), 'README.md should reference v0.4.1');
-assert.ok(changelog.includes('[0.4.1]'), 'CHANGELOG.md should document [0.4.1]');
-console.log('✓ Version consistency (v0.4.1) verified');
+// 8. Version consistency (v0.4.2)
+assert.equal(APP_VERSION, 'v0.4.2');
+assert.ok(html.includes('v0.4.2'), 'index.html should display v0.4.2');
+assert.ok(readme.includes('v0.4.2'), 'README.md should reference v0.4.2');
+assert.ok(changelog.includes('[0.4.2]'), 'CHANGELOG.md should document [0.4.2]');
+console.log('✓ Version consistency (v0.4.2) verified');
